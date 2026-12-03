@@ -1,166 +1,32 @@
 <!doctype html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chemie – interaktive Materialien</title>
-  <style>
-    :root{
-      --bg:#f5f7fb;
-      --card:#ffffff;
-      --ink:#172033;
-      --muted:#667085;
-      --line:#d9e0ea;
-      --accent:#2b59c3;
-      --accent-soft:#eef3ff;
-      --shadow:0 10px 28px rgba(23,32,51,.08);
-    }
-    *{box-sizing:border-box}
-    body{
-      margin:0;
-      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-      background:
-        radial-gradient(circle at 10% 0%,#eaf0ff 0,transparent 28rem),
-        var(--bg);
-      color:var(--ink);
-    }
-    .page{max-width:1100px;margin:auto;padding:46px 22px 60px}
-    header{margin-bottom:28px}
-    .eyebrow{
-      display:inline-block;
-      color:var(--accent);
-      background:var(--accent-soft);
-      border:1px solid #d9e4ff;
-      padding:6px 10px;
-      border-radius:999px;
-      font-size:.8rem;
-      font-weight:800;
-      letter-spacing:.05em;
-      text-transform:uppercase;
-    }
-    h1{
-      margin:14px 0 8px;
-      font-size:clamp(2.2rem,6vw,4.3rem);
-      line-height:1;
-      letter-spacing:-.045em;
-    }
-    .intro{margin:0;color:var(--muted);font-size:1.08rem;max-width:720px;line-height:1.55}
-    .grid{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-      gap:16px;
-    }
-    .card{
-      display:flex;
-      flex-direction:column;
-      min-height:205px;
-      padding:22px;
-      background:var(--card);
-      border:1px solid var(--line);
-      border-radius:22px;
-      box-shadow:var(--shadow);
-      text-decoration:none;
-      color:inherit;
-      transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;
-    }
-    .card:hover{
-      transform:translateY(-3px);
-      border-color:#aebfe9;
-      box-shadow:0 14px 34px rgba(23,32,51,.12);
-    }
-    .tag{
-      align-self:flex-start;
-      font-size:.76rem;
-      font-weight:850;
-      color:var(--accent);
-      background:var(--accent-soft);
-      border-radius:999px;
-      padding:5px 9px;
-      margin-bottom:18px;
-    }
-    h2{margin:0 0 9px;font-size:1.25rem;line-height:1.2}
-    .desc{margin:0;color:var(--muted);line-height:1.45}
-    .open{
-      margin-top:auto;
-      padding-top:20px;
-      color:var(--accent);
-      font-weight:850;
-    }
-    footer{margin-top:28px;color:var(--muted);font-size:.88rem}
-    @media(max-width:600px){
-      .page{padding:28px 14px 42px}
-      .card{min-height:180px;border-radius:18px}
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemie – Materialien nach Themen</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#607087;--line:#dce4ef;--accent:#315fc5;--soft:#edf2ff;--shadow:0 10px 28px #17203312}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 8% 0%,#e7eeff 0,transparent 28rem),var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:auto;padding:44px 22px 56px}.eyebrow{display:inline-block;padding:6px 10px;border:1px solid #d9e4ff;border-radius:999px;background:var(--soft);color:var(--accent);font-size:.77rem;font-weight:850;letter-spacing:.05em;text-transform:uppercase}
+h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1;letter-spacing:-.045em;margin:15px 0 10px}.intro{max-width:720px;color:var(--muted);font-size:1.08rem;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;min-height:200px;padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:var(--shadow);color:inherit;text-decoration:none;transition:transform .15s,border-color .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);border-color:#aabce6;box-shadow:0 14px 32px #1720331a}
+.tag{align-self:flex-start;border-radius:999px;background:var(--soft);color:var(--accent);padding:5px 9px;margin-bottom:16px;font-size:.75rem;font-weight:850}
+h2{font-size:1.22rem;line-height:1.25;margin:0 0 8px}.desc{color:var(--muted);margin:0}.open{margin-top:auto;padding-top:18px;color:var(--accent);font-weight:850}
+.more{margin-top:24px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:#ffffffb8}.more a{color:var(--accent);font-weight:750}
+footer{margin-top:30px;color:var(--muted);font-size:.88rem}
+@media(max-width:600px){main{padding:28px 14px 42px}.card{min-height:175px;border-radius:17px}}
+</style>
 </head>
-<body>
-  <main class="page">
-    <header>
-      <span class="eyebrow">Chemie</span>
-      <h1>Interaktive Materialien</h1>
-      <p class="intro">Übersicht der veröffentlichten Animationen, Versuchsplanungen und Lernmaterialien.</p>
-    </header>
-
-    <section class="grid" aria-label="Materialien">
-      <a class="card" href="./redox/">
-        <span class="tag">Redox</span>
-        <h2>Redoxreihe der Metalle – virtueller Versuch</h2>
-        <p class="desc">Interaktiver Versuch zur Redoxreihe der Metalle.</p>
-        <span class="open">Öffnen →</span>
-      </a>
-
-      <a class="card" href="./roederstollen/">
-        <span class="tag">Redox</span>
-        <h2>Versuchsplanung – Röderstollen</h2>
-        <p class="desc">Eisenleiter mit rötlichem Belag: Mithilfe von Lumi zwei vergleichbare Versuchsansätze planen.</p>
-        <span class="open">Öffnen →</span>
-      </a>
-
-      <a class="card" href="./kupfer-schwefel/">
-        <span class="tag">Stoffumwandlung</span>
-        <h2>Kupfer und Schwefel – Modellanimation</h2>
-        <p class="desc">Modellanimation zur Reaktion von Kupfer und Schwefel.</p>
-        <span class="open">Öffnen →</span>
-      </a>
-
-      <a class="card" href="./massen/">
-        <span class="tag">Versuchsplanung</span>
-        <h2>Versuchsplanung – Massenverhältnis bei Kupfer und Schwefel</h2>
-        <p class="desc">Eine Versuchsreihe zur Überprüfung von Berthollets Behauptung planen.</p>
-        <span class="open">Öffnen →</span>
-      </a>
-
-      <a class="card" href="./vermutungswerkstaetten/">
-        <span class="tag">Vermutungsbildung</span>
-        <h2>Vermutungswerkstätten</h2>
-        <p class="desc">Aluminiumgewinnung und Mineralstoffe im Wasser: Zwei interaktive Wege von einer Frage zur begründeten Vermutung.</p>
-        <span class="open">Werkstätten ansehen →</span>
-      </a>
-
-      
-
-      <a class="card" href="./salze/">
-        <span class="tag">Salze &amp; Ionen</span>
-        <h2>Concept-Map Salze und Ionen</h2>
-        <p class="desc">Interaktiver Arbeitsbereich zur Vernetzung zentraler Begriffe.</p>
-        <span class="open">Öffnen →</span>
-      </a>
-
-      <a class="card" href="./magnesium/">
-        <span class="tag">Analytik</span>
-        <h2>Gehalt an Magnesium in einer Tablette</h2>
-        <p class="desc">Interaktives Lernmaterial zur Untersuchung einer Magnesiumtablette.</p>
-        <span class="open">Öffnen →</span>
-      </a>
-      <a class="card" href="./dichlormethan/">
-        <span class="tag">Molekülbau</span>
-        <h2>Tipp – Dichlormethan</h2>
-        <p class="desc">Ein kurzer Hinweis zu Dichlormethan.</p>
-        <span class="open">Öffnen →</span>
-      </a>
-    </section>
-
-    <footer>Die Seite wird automatisch über GitHub Pages bereitgestellt.</footer>
-  </main>
-</body>
-</html>
+<body><main>
+<header><span class="eyebrow">Chemie</span><h1>Materialien nach Themen</h1><p class="intro">Interaktive Materialien, Versuchsplanungen und Lernaufgaben sind thematisch gebündelt. Wählen Sie einen Themenbereich, um die passenden Seiten zu öffnen.</p></header>
+<section class="grid" aria-label="Chemische Themenbereiche">
+<a class="card" href="./themen/redox/"><span class="tag">Chemische Reaktionen</span><h2>Redox und Metallgewinnung</h2><p class="desc">Redoxreihe, Eisen und Kupfersulfat sowie Aluminiumgewinnung.</p><span class="open">Themenbereich öffnen →</span></a>
+<a class="card" href="./themen/stoffumwandlungen/"><span class="tag">Stoffe und Reaktionen</span><h2>Stoffumwandlungen und quantitative Chemie</h2><p class="desc">Kupfer und Schwefel, Massenverhältnisse und Magnesiumgehalt.</p><span class="open">Themenbereich öffnen →</span></a>
+<a class="card" href="./themen/ionen-loesungen/"><span class="tag">Stoffe und Teilchen</span><h2>Salze, Ionen und Lösungen</h2><p class="desc">Begriffe vernetzen sowie Mineralstoffe in Lösungen untersuchen.</p><span class="open">Themenbereich öffnen →</span></a>
+<a class="card" href="./themen/organische-chemie/"><span class="tag">Moleküle</span><h2>Organische Chemie</h2><p class="desc">Molekülbau und Stoffumwandlungen organischer Stoffe.</p><span class="open">Themenbereich öffnen →</span></a>
+</section>
+<aside class="more"><b>Werkstattüberblick:</b> <a href="./vermutungswerkstaetten/">Vermutungswerkstätten zu Aluminiumgewinnung und Mineralstoffen im Wasser</a></aside>
+<footer>Die Seite wird automatisch über GitHub Pages bereitgestellt.</footer>
+</main></body></html>

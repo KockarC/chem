@@ -76,7 +76,8 @@ if(state.visited.anton)state.done.anton=true;
 // Migrate earlier answers without revealing the identity of the unknown products.
 if(state.answers.theo?.airCompare){const a=state.answers.theo;const old=a.airCompare;a.airCompare=old.replace('Acetaldehydgehalte','Mengen der Reaktionsprodukte');if(state.notes.theo?.['air-result'])state.notes.theo['air-result']={saved:{id:'theo-air-result',kind:'Eigene Aussage · Theo',text:'Wenn Ethanol in beiden Anlagen unmittelbar mit Luftsauerstoff reagiert, wären unter vergleichbaren Bedingungen '+a.airCompare+' in beiden Destillaten zu erwarten.'}};save();}
 const initialClues=[];
-function collected(){return [...initialClues,...people.flatMap(p=>state.visited[p.id]?[...p.evidence,...Object.values(state.notes[p.id]||{}).filter(n=>n.saved).map(n=>n.saved)]:[])]}
+function hasChosenAnswer(id){const a=state.answers[id]||{};return id==='mia'?!!(a.c0||a.c1):id==='lina'?!!a.layer:id==='theo'?!!a.airCompare:false;}
+function collected(){return [...initialClues,...people.flatMap(p=>state.visited[p.id]?[...p.evidence,...(hasChosenAnswer(p.id)?Object.values(state.notes[p.id]||{}).filter(n=>n.saved).map(n=>n.saved):[])]:[])]}
 function syncCards(){const map=new Map(collected().map(c=>[c.id,c]));state.nodes=state.nodes.filter(n=>n.id.startsWith('own')||map.has(n.id)).map(n=>map.has(n.id)?{...n,...map.get(n.id)}:n);const ids=new Set(state.nodes.map(n=>n.id));state.edges=state.edges.filter(e=>ids.has(e.from)&&ids.has(e.to));}
 function roomFigure(p){const a=avatar(p);const inner=a.slice(a.indexOf('<ellipse cx="90"'),a.lastIndexOf('</svg>')).replace('<ellipse cx="90" cy="126" rx="36" ry="6" fill="#6b6343" opacity=".12"/>','');
 const prop=p.id==='mia'?`<g transform="translate(133 113)"><path d="M-6 -19H4V-5L15 10Q17 15 11 17H-13Q-18 15 -15 10L-6 -5Z" fill="#edf8f3" stroke="#5d8985" stroke-width="1.7"/><path d="M-11 5H10L15 13Q15 16 11 16H-12Q-15 16 -14 12Z" fill="#8ebcad"/><path d="M-6 -19H4" stroke="#5d8985" stroke-width="2"/><path d="M-3 -14V-4" stroke="white" stroke-width="2"/></g>`:p.id==='theo'?`<g transform="translate(132 112) rotate(25)"><path d="M-3 15V-9Q-14 -14 -11 -25L-5 -19L2 -20L5 -28Q14 -20 8 -11L3 -8V15Q0 21 -3 15Z" fill="#a7b3b0" stroke="#5e6d6c" stroke-width="1.5"/><circle cx="0" cy="14" r="2" fill="#e6ece9"/></g>`:p.id==='lina'?`<g transform="translate(133 124)"><path d="M-7 -16H8L12 12H-11Z" fill="#d5e9e9" stroke="#6e9290" stroke-width="1.5"/><path d="M-4 -21H5V-16H-4Z" fill="#6a9185"/><path d="M-4 -24H10V-20H-4Z" fill="#6a9185"/><rect x="-6" y="-6" width="14" height="10" rx="2" fill="#f2d69a"/></g>`:`<g transform="translate(132 118)"><rect x="-10" y="-19" width="21" height="29" rx="2" fill="#f5ebd3" stroke="#897953" stroke-width="1.5"/><rect x="-5" y="-21" width="11" height="5" rx="2" fill="#9c8b68"/><path d="M-6 -9H6M-6 -3H6M-6 3H3" stroke="#a28e6b" stroke-width="1.4"/></g>`;
@@ -137,7 +138,8 @@ function syncPanel(spec,panel){
  const id=p.id+'-'+spec.id;
  const text=renderSentence(spec);
  panel.querySelector('.statement-preview').textContent=text;
- notes[spec.id]={saved:{id,kind:'Eigene Aussage · '+p.name,text}};
+ if(spec.parts.some(part=>typeof part!=='string'&&partValue(part)))notes[spec.id]={saved:{id,kind:'Eigene Aussage · '+p.name,text}};
+ else delete notes[spec.id];
 }
 function refresh(){panels.forEach(([spec,panel])=>syncPanel(spec,panel));state.done[p.id]=specs.every(spec=>spec.parts.every(part=>typeof part==='string'||partValue(part)));syncCards();save();renderPeople();}
 root.querySelectorAll('[data-field]').forEach(el=>{el.value=a[el.dataset.field]||'';el.onchange=()=>{a[el.dataset.field]=el.value;state.answers[p.id]=a;refresh();};});
@@ -161,7 +163,7 @@ function renderNetwork(){
   const fact=p.id==='lina'&&state.visited.lina?'Leere Brennblase überhitzt; nach dem Abkühlen dunkle Schicht.':p.id==='theo'&&state.visited.theo?'Beide Brennblasen bestehen aus Kupfer.':'';
   const complete=!!card&&completed(p);
   el.classList.toggle('pending',!complete);
-  el.innerHTML=`<span class="pin" aria-hidden="true"></span><button class="wall-portrait" aria-label="Gespräch mit ${esc(p.name)} erneut öffnen" title="Gespräch öffnen">${roomFigure(p)}</button><div class="wall-copy"><h3>${esc(p.name)}</h3><small>${esc(p.role)}</small><p>${esc(card?card.text:'Noch keine Aussage erarbeitet.')}</p>${card&&!complete?'<small style="margin-top:6px">Aussage noch nicht vollständig.</small>':''}${fact?`<p class="wall-fact">${esc(fact)}</p>`:''}</div>`;
+  el.innerHTML=`<span class="pin" aria-hidden="true"></span><button class="wall-portrait" aria-label="Gespräch mit ${esc(p.name)} erneut öffnen" title="Gespräch öffnen">${roomFigure(p)}</button><div class="wall-copy"><h3>${esc(p.name)}</h3><small>${esc(p.role)}</small><p>${esc(!state.visited[p.id]?'Noch keine Aussage erarbeitet.':card?card.text:'…')}</p>${card&&!complete?'<small style="margin-top:6px">Aussage noch nicht vollständig.</small>':state.visited[p.id]&&!card?'<small style="margin-top:6px">Noch keine Antwort ausgewählt.</small>':''}${fact?`<p class="wall-fact">${esc(fact)}</p>`:''}</div>`;
   el.querySelector('button').onclick=()=>{switchTab('interviews');openInterview(p.id)};
  }
  drawThreads();

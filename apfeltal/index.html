@@ -138,7 +138,7 @@
 const people=[
 {id:'anton',name:'Ahsoka',role:'Anlagentechnikerin',place:'Produktion',bg:'#f3e5c7',hair:'#282421',skin:'#ad7650',shirt:'#9c8253',prop:'still',speech:'Beide Anlagen bekamen gleich viel vom selben Rohbrand. Bei der Kontrolle fanden wir in Anlage B insgesamt etwas mehr Wasser als vorher. Von außen ist kein Wasser hineingelangt.',evidence:[{id:'anton-observation',kind:'Beobachtung · Ahsoka',text:'Gleicher Rohbrand, gleiche Menge. Gesamtwasser: A wie erwartet, B etwas mehr als vorher. Kein Wassereintrag von außen.'}]},
 {id:'theo',name:'Okan',role:'Brennmeister',place:'Werkstatt',bg:'#eedbc7',hair:'#503e36',skin:'#c9906b',shirt:'#6d91a0',prop:'barrel',speech:'Beide Brennblasen sind aus Kupfer und werden von außen beheizt. Könnte der Luftsauerstoff eine Rolle spielen?',evidence:[]},
-{id:'lina',name:'Linus',role:'Reinigungsfachkraft',place:'Reinigung',bg:'#e6ead1',hair:'#8b674b',skin:'#f0c4a2',shirt:'#7ca083',prop:'clean',speech:'Während meiner Schicht fiel mir auf, dass bei Anlage B die Heizung noch an war, obwohl die Brennblase leer war. Sie war stark überhitzt. Nach dem Abkühlen sah das Innere der Brennblase verändert aus.',evidence:[]},
+{id:'lina',name:'Linus',role:'Reinigungsfachkraft',place:'Reinigung',bg:'#e6ead1',hair:'#8b674b',skin:'#f0c4a2',shirt:'#7ca083',prop:'clean',speech:'Vor dem letzten Brennvorgang bemerkte ich, dass die Heizung von Anlage B noch lief, obwohl die Brennblase leer war. Nachdem sie abgekühlt war, kontrollierte ich das Innere. Dabei fiel mir auf, dass sich die Farbe der Innenwand verändert hatte.',evidence:[]},
 {id:'mia',name:'Mia',role:'Chemielaborantin',place:'Labor',bg:'#dbe9e9',hair:'#302c2c',skin:'#e8bd99',shirt:'#f7f5e7',prop:'lab',speech:'Ich habe mir die Zusammensetzung unseres Rohbrands noch einmal angesehen. Im Wesentlichen besteht er aus einem Gemisch aus Ethanol und Wasser. Hier ist die Strukturformel von Ethanol.',evidence:[]}
 ];
 function fresh(){return {person:'anton',tab:'interviews',done:{},visited:{},answers:{},results:{},notes:{},nodes:[],edges:[],question:'',hypothesis:'',experiment:''}}
@@ -246,7 +246,7 @@ function renderNetwork(){
   const card=c.find(x=>x.id.startsWith(p.id+'-'));
   const interpretation=p.id==='anton'?c.find(x=>x.id==='anton-interpretation-result'):null;
   const el=$('wall-'+p.id);
-  const fact=p.id==='lina'&&state.visited.lina?'Leere Brennblase überhitzt; nach dem Abkühlen dunkle Schicht.':p.id==='theo'&&state.visited.theo?'Beide Brennblasen bestehen aus Kupfer.':'';
+  const fact=p.id==='lina'&&state.visited.lina?'Vor dem letzten Brennvorgang: leere Brennblase B überhitzt; nach dem Abkühlen dunkle Innenwand.':p.id==='theo'&&state.visited.theo?'Beide Brennblasen bestehen aus Kupfer.':'';
   const complete=!!card&&completed(p);
   el.classList.toggle('pending',!complete);
   el.innerHTML=`<span class="pin" aria-hidden="true"></span><button class="wall-portrait" aria-label="Gespräch mit ${esc(p.name)} erneut öffnen" title="Gespräch öffnen">${roomFigure(p)}</button><div class="wall-copy"><h3>${esc(p.name)}</h3><small>${esc(p.role)}</small><p>${esc(!state.visited[p.id]?'Noch keine Aussage erarbeitet.':card?card.text:'…')}</p>${p.id==='anton'&&state.visited.anton?`<p class="wall-fact"><b>Ihre Vermutung:</b> ${esc(interpretation?interpretation.text:'…')}</p>`:card&&!complete?'<small style="margin-top:6px">Aussage noch nicht vollständig.</small>':state.visited[p.id]&&!card?'<small style="margin-top:6px">Noch keine Antwort eingetragen.</small>':''}${fact?`<p class="wall-fact">${esc(fact)}</p>`:''}</div>`;

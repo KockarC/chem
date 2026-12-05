@@ -41,6 +41,18 @@
 .sun-rays{transform-box:view-box;transform-origin:158px 93px;animation:sun-rays-turn 28s linear infinite}.sun-eyes{transform-box:fill-box;transform-origin:center;animation:sun-blink 7s ease-in-out infinite}.lab-bubble{animation:lab-rise 3.8s linear infinite;animation-delay:var(--bubble-delay,0s)}.lab-indicator{animation:indicator-glow 5s ease-in-out infinite}.motion-toggle{font-size:12px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:8px;padding:5px 9px;margin-right:auto}.room.motion-paused *{animation-play-state:paused!important}@keyframes sun-rays-turn{to{transform:rotate(360deg)}}@keyframes sun-blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.12)}}@keyframes lab-rise{0%{transform:translateY(0);opacity:0}15%{opacity:.85}75%{opacity:.75}100%{transform:translateY(var(--rise,-30px));opacity:0}}@keyframes indicator-glow{0%,100%{opacity:.55}50%{opacity:1}}@media(prefers-reduced-motion:reduce){.room-art *{animation:none!important}.motion-toggle{display:none}}@media print{.room-art *{animation:none!important}}
 .still-needle{transform-box:view-box;transform-origin:0px 2px;animation:still-needle 6s ease-in-out infinite}.still-bubble{animation:still-bubble 3.8s ease-in infinite;animation-delay:var(--bubble-delay,0s)}.still-wave{animation:still-wave 4s ease-in-out infinite}.still-drop{animation:still-drop 3.6s linear infinite}.still-ripple{transform-box:fill-box;transform-origin:center;animation:still-ripple 3.6s ease-out infinite}@keyframes still-needle{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}@keyframes still-bubble{0%,12%{opacity:0;transform:translateY(0)}25%{opacity:.85}75%{opacity:.8}100%{opacity:0;transform:translateY(-13px)}}@keyframes still-wave{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}@keyframes still-drop{0%,63%{opacity:0;transform:translateY(0)}66%{opacity:.9}88%{opacity:.9;transform:translateY(23px)}89%,100%{opacity:0;transform:translateY(23px)}}@keyframes still-ripple{0%,87%{opacity:0;transform:scaleX(.3)}89%{opacity:.9}100%{opacity:0;transform:scaleX(1.5)}}
 .water-balance{margin:8px 0;padding:9px 6px;border:1px solid var(--line);border-radius:8px;background:#fffdf6;font-size:12px;line-height:1.4}.water-balance-label{font-size:11px;color:var(--muted)}.water-balance-value{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0}.water-balance-value strong{font-size:24px;color:#527b90}.ethanol-task{max-width:510px;margin:auto}.ethanol-task .molecule{max-height:180px}
+/* Compact three-person investigation board: one clue above, two beside the hypothesis. */
+.investigation{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr);grid-template-areas:". anton ." "theo center lina";grid-template-rows:auto auto;align-items:start;gap:26px 30px;padding:24px 20px}
+.investigation .wall-person{align-self:start;height:auto}
+.investigation #wall-anton{align-self:start}
+.investigation #wall-theo,.investigation #wall-lina{align-self:center}
+.investigation .case-center{align-self:start;width:100%;max-width:none;padding:18px 16px 16px}
+.investigation .case-center textarea{min-height:84px;display:block}
+.investigation .case-center #experiment,.investigation .case-center #prediction{min-height:76px}
+.investigation .case-center .label{margin-top:10px}
+@media(max-width:900px){.investigation{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"anton anton" "center center" "theo lina";gap:24px 14px;padding:16px 12px}.investigation #wall-anton{justify-self:center;width:100%;max-width:560px}.investigation .case-center{max-width:560px;justify-self:center}.investigation #wall-theo,.investigation #wall-lina{align-self:start}}
+@media(max-width:480px){.investigation{gap:20px 10px;padding:12px 8px}.investigation .case-center{padding:14px 12px}.investigation .wall-person{padding:12px 9px}}
+@media print{.investigation{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr);grid-template-areas:". anton ." "theo center lina";gap:12px 18px;padding:12px;break-inside:avoid}.investigation .wall-person{width:auto;max-width:none;justify-self:stretch}.investigation .case-center{width:100%;max-width:none;padding:10px}.investigation #wall-theo,.investigation #wall-lina{align-self:center}.investigation .print-answer{min-height:28px;padding:5px}}
 </style></head><body><main class="shell"><header class="top"><div class="brand"><div class="logo">🍎</div> OBSTBRENNEREI APFELTAL</div><div class="pill">CHEMIE · EINFÜHRUNGSPHASE</div><button class="btn secondary" id="reset">Neu beginnen</button></header>
 <section class="panel" style="padding:16px 22px;margin-bottom:12px"><h1 style="font-size:clamp(23px,3vw,31px)">Ein rätselhafter Befund</h1><p style="margin-top:7px">In der Obstbrennerei Apfeltal wird Rohbrand (ein Gemisch aus Ethanol und Wasser) destilliert. Im Rückstand eines Brennvorgangs wurde unerwartet viel Wasser festgestellt.</p><p style="margin-top:8px;font-weight:650">Entwickeln Sie anhand der Aussagen der Mitarbeitenden eine begründete Hypothese zur Ursache dieses Befundes.</p></section>
 <nav class="steps" aria-label="Arbeitsbereiche"><button class="tab active" data-tab="interviews">1 · Brennerei</button><button class="tab" data-tab="network">2 · Ermittlungswand</button></nav>
@@ -254,15 +266,14 @@ function drawThreads(){
  const svg=$('threads'),center=$('case-center'),board=$('investigation');
  const v=svg.getBoundingClientRect(),c=center.getBoundingClientRect();if(!v.width||!v.height)return;
  svg.setAttribute('viewBox',`0 0 ${v.width} ${v.height}`);
- const mobile=getComputedStyle(board).gridTemplateAreas.includes('center center');
  const ids=people.map(p=>p.id);
  const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
  svg.innerHTML=ids.map(id=>{
   const el=$('wall-'+id),r=el.getBoundingClientRect();
   const pending=el.classList.contains('pending');
   let x1,y1,x2,y2;const inset=5;
-  if(mobile){
-   const top=r.top+r.height/2<c.top+c.height/2;
+  if(r.bottom<=c.top+2||r.top>=c.bottom-2){
+   const top=r.bottom<=c.top+2;
    const overlapL=Math.max(r.left,c.left),overlapR=Math.min(r.right,c.right);
    const x=overlapR-overlapL>20?(overlapL+overlapR)/2:clamp(r.left+r.width/2,c.left+12,c.right-12);
    x1=clamp(x,r.left+12,r.right-12)-v.left;x2=clamp(x,c.left+12,c.right-12)-v.left;

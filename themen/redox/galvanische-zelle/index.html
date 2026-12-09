@@ -58,8 +58,6 @@ p{margin:0 0 12px}
 [data-step="7"] .show-s7{opacity:1}
 .electron-moving{opacity:0}
 [data-step="4"] .electron-moving,[data-step="7"] .electron-moving{opacity:1}
-.electron-end{opacity:0}
-[data-step="5"] .electron-end{opacity:1}
 .ion-moving{opacity:0}
 [data-step="6"] .ion-moving,[data-step="7"] .ion-moving{opacity:1}
 .static-ion-arrows{opacity:0}
@@ -240,10 +238,8 @@ footer{margin-top:27px;padding-top:18px;border-top:1px solid var(--line);color:v
      <path d="M270 75 V83 H630 V75" stroke="#c49a22" stroke-width="2.5" fill="none" stroke-dasharray="5 4"/>
      <rect x="375" y="48" width="150" height="35" rx="17" fill="#fff8df" stroke="#e1c66c"/>
      <text x="450" y="71" text-anchor="middle" font-size="17" font-weight="850" fill="#8b6a12">Zellspannung U</text>
-     <text x="225" y="235" text-anchor="middle" font-size="12" fill="#536f89">unterschiedliches</text>
-     <text x="225" y="249" text-anchor="middle" font-size="12" fill="#536f89">elektrisches Potenzial</text>
-     <text x="675" y="235" text-anchor="middle" font-size="12" fill="#b87442">unterschiedliches</text>
-     <text x="675" y="249" text-anchor="middle" font-size="12" fill="#b87442">elektrisches Potenzial</text>
+     <text x="225" y="210" text-anchor="middle" font-size="12" fill="#536f89">elektrisches Potenzial</text>
+     <text x="675" y="210" text-anchor="middle" font-size="12" fill="#b87442">elektrisches Potenzial</text>
     </g>
 
     <!-- Schritt 4/7: das hervorgehobene Elektron auf dem äußeren Weg -->
@@ -253,12 +249,12 @@ footer{margin-top:27px;padding-top:18px;border-top:1px solid var(--line);color:v
 
     <!-- Schritt 5: geeignete Teilchen nehmen an der Kathode Elektronen auf -->
     <g class="layer show-s5">
-     <circle cx="620" cy="390" r="22" fill="#239d76" stroke="#fff" stroke-width="2"/>
+     <circle cx="620" cy="390" r="22" fill="#607f91" stroke="#fff" stroke-width="2"/>
      <text x="620" y="386" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">geeignetes</text>
      <text x="620" y="399" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">Teilchen</text>
      <path d="M657 390 H642" stroke="#d2a51c" stroke-width="3" marker-end="url(#arrowElectron)"/>
      <circle cx="650" cy="390" r="8" class="electron-dot"/>
-     <text x="710" y="425" font-size="13" font-weight="750" fill="#239d76">Elektronenaufnahme</text>
+     <text x="710" y="425" font-size="13" font-weight="750" fill="#607f91">Elektronenaufnahme</text>
     </g>
 
     <!-- Schritt 6/7: Ionenwanderung in der Ionenbrücke -->
@@ -451,18 +447,21 @@ function startMotion(){
  animationStart=performance.now();
  function frame(now){
   const elapsed=(now-animationStart)/1000;
+  let continueMotion=false;
   if(current===4 || current===7){
    const progress=Math.min(1,elapsed*.25);
    const p=pointOn(electronPath,progress);
    electronMarker.setAttribute("cx",p.x);
    electronMarker.setAttribute("cy",p.y);
+   if(progress<1) continueMotion=true;
   }
   if(current===6 || current===7){
    const progress=Math.min(1,elapsed*.3);
    setTransform(anionParticle,anionPath,progress);
    setTransform(cationParticle,cationPath,progress);
+   if(progress<1) continueMotion=true;
   }
-  raf=requestAnimationFrame(frame);
+  if(continueMotion) raf=requestAnimationFrame(frame); else raf=null;
  }
  if(current===4 || current===6 || current===7) raf=requestAnimationFrame(frame);
 }

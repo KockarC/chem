@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f7fb">
+<title>Die galvanische Zelle – Schritt für Schritt · Chemie</title>
+<style>
+:root{
+  --bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#607087;--line:#dce4ef;
+  --accent:#315fc5;--accent-dark:#21499f;--soft:#edf2ff;--shadow:0 10px 28px #17203312;
+  --electron:#e3b52d;--cation:#239d76;--anion:#8961b5;--liquid:#b8dce9;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 8% 0%,#e7eeff 0,transparent 28rem),var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button{font:inherit}
+.page{max-width:1320px;margin:auto;padding:28px 22px 54px}
+nav{margin:0 0 25px;color:var(--muted);font-size:.92rem}
+nav a,.back{color:var(--accent);font-weight:750;text-decoration:none}
+nav a:hover,.back:hover{text-decoration:underline}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border:1px solid #d9e4ff;border-radius:999px;background:var(--soft);color:var(--accent);font-size:.76rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:clamp(2rem,5vw,3.35rem);line-height:1.04;letter-spacing:-.045em;margin:15px 0 12px}
+h2{font-size:1.25rem;line-height:1.25;margin:0 0 10px}
+p{margin:0 0 12px}
+.hero{max-width:850px;margin-bottom:25px}
+.intro{max-width:790px;color:var(--muted);font-size:1.07rem}
+.hero-note{display:inline-flex;gap:8px;align-items:center;margin-top:8px;padding:8px 11px;background:#fff;border:1px solid var(--line);border-radius:11px;color:#42516a;font-size:.88rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,.85fr);gap:17px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}
+.visual-panel{padding:17px;min-width:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.panel-head h2{margin:0}
+.step-counter{font-size:.82rem;font-weight:800;color:var(--accent);background:var(--soft);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.diagram-wrap{position:relative;background:linear-gradient(180deg,#fbfdff,#f1f6fa);border:1px solid #dce5ee;border-radius:15px;overflow:hidden}
+.diagram{display:block;width:100%;height:auto;min-height:290px}
+.diagram text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.beaker{fill:rgba(255,255,255,.32);stroke:#73879a;stroke-width:4;stroke-linejoin:round}
+.liquid{fill:var(--liquid);opacity:.48}
+.liquid-line{stroke:#70adc3;stroke-width:2}
+.electrode{stroke:#536f89;stroke-width:2}
+.electrode-left{fill:#8fa4b6}
+.electrode-right{fill:#c58b60}
+.bridge-outer{fill:none;stroke:#82b5c8;stroke-width:34;stroke-linecap:round;stroke-linejoin:round}
+.bridge-inner{fill:none;stroke:#e2f2f7;stroke-width:22;stroke-linecap:round;stroke-linejoin:round}
+.wire{fill:none;stroke:#536273;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.wire-arrow{fill:none;stroke:var(--electron);stroke-width:3;stroke-linecap:round;marker-end:url(#arrowElectron)}
+.particle{stroke:#fff;stroke-width:2}
+.electron-dot{fill:#f4c83f;stroke:#9b7411;stroke-width:1.8}
+.cation-dot{fill:var(--cation)}
+.anion-dot{fill:var(--anion)}
+.layer{opacity:0;pointer-events:none;transition:opacity .35s ease}
+[data-step="2"] .show-s2,[data-step="7"] .show-s2{opacity:1}
+[data-step="3"] .show-s3,[data-step="4"] .show-s3,[data-step="5"] .show-s3,[data-step="6"] .show-s3,[data-step="7"] .show-s3{opacity:1}
+[data-step="4"] .show-s4,[data-step="5"] .show-s4,[data-step="7"] .show-s4{opacity:1}
+[data-step="5"] .show-s5,[data-step="7"] .show-s5{opacity:1}
+[data-step="6"] .show-s6,[data-step="7"] .show-s6{opacity:1}
+.electron-moving{opacity:0}
+[data-step="4"] .electron-moving,[data-step="7"] .electron-moving{opacity:1}
+.electron-end{opacity:0}
+[data-step="5"] .electron-end{opacity:1}
+.ion-moving{opacity:0}
+[data-step="6"] .ion-moving,[data-step="7"] .ion-moving{opacity:1}
+.static-ion-arrows{opacity:0}
+[data-step="6"] .static-ion-arrows,[data-step="7"] .static-ion-arrows{opacity:1}
+.legend{display:flex;flex-wrap:wrap;gap:9px 16px;padding:11px 3px 1px;color:var(--muted);font-size:.82rem}
+.legend-item{display:flex;align-items:center;gap:7px}
+.legend-dot{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid #0002}
+.legend-dot.e{background:var(--electron)}.legend-dot.c{background:var(--cation)}.legend-dot.a{background:var(--anion)}.legend-dot.l{background:var(--liquid);border-color:#70adc3}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:9px 13px;font-weight:750;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.btn:hover:not(:disabled){border-color:#aabce6;transform:translateY(-1px)}
+.btn:focus-visible,.step-button:focus-visible{outline:3px solid #8eabef;outline-offset:2px}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover:not(:disabled){background:var(--accent-dark)}
+.btn.soft{background:var(--soft);border-color:#d9e4ff;color:var(--accent)}
+.btn .symbol{font-size:1rem;margin-right:5px}
+.detail-panel{padding:21px;position:sticky;top:15px}
+.detail-kicker{color:var(--accent);font-weight:850;text-transform:uppercase;letter-spacing:.07em;font-size:.75rem;margin-bottom:7px}
+.detail-panel h2{font-size:1.55rem;letter-spacing:-.025em;margin-bottom:12px}
+.detail-lead{font-size:1.03rem;color:#35445a;margin-bottom:16px}
+.detail-copy{color:#3e4b5e}
+.detail-copy ul,.detail-copy ol{padding-left:22px;margin:9px 0 14px}
+.detail-copy li{margin:6px 0}
+.equation{margin:15px 0;padding:13px 15px;border:1px solid #dce4ef;background:#f8faff;border-radius:12px;text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:1.28rem;letter-spacing:.01em}
+.note{margin-top:14px;padding:12px 13px;border-left:4px solid #d3a82c;background:#fff9e8;border-radius:0 10px 10px 0;color:#57491f;font-size:.91rem}
+.steps-panel{margin-top:17px;padding:17px}
+.steps-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.steps-head h2{margin:0}
+.steps-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.step-button{min-width:0;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 8px;text-align:left;cursor:pointer;color:var(--ink);transition:.15s}
+.step-button:hover{border-color:#aabce6;background:#f9fbff}
+.step-button[aria-current="step"]{border-color:var(--accent);background:var(--soft);box-shadow:0 0 0 2px #315fc51a}
+.step-number{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#eef1f6;color:#536273;font-weight:850;font-size:.82rem;margin-bottom:7px}
+.step-button[aria-current="step"] .step-number{background:var(--accent);color:#fff}
+.step-name{display:block;font-size:.78rem;line-height:1.25;font-weight:750}
+.progress-track{height:6px;background:#e8edf4;border-radius:99px;overflow:hidden;margin-top:14px}
+.progress-fill{height:100%;width:14.285%;background:var(--accent);border-radius:99px;transition:width .25s ease}
+.bottom-note{margin-top:17px;padding:13px 15px;background:#eef5f8;border:1px solid #d6e5ec;border-radius:12px;color:#3e5867;font-size:.9rem}
+footer{margin-top:27px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media(max-width:980px){
+ .layout{grid-template-columns:1fr}
+ .detail-panel{position:static}
+ .steps-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .page{padding:22px 13px 38px}
+ .visual-panel{padding:11px}
+ .detail-panel{padding:17px}
+ .steps-panel{padding:13px}
+ .steps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .step-button{display:flex;align-items:center;gap:9px;padding:9px}
+ .step-number{flex:0 0 auto;margin:0}
+ .step-name{font-size:.82rem}
+ .diagram{min-height:210px}
+ .controls .btn{flex:1 1 42%}
+ .panel-head{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+ .layer{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<nav aria-label="Brotkrumennavigation">
+ <a href="../../../">Chemie – alle Themen</a><span aria-hidden="true"> › </span>
+ <a href="../">Redox und Metallgewinnung</a><span aria-hidden="true"> › </span>
+ <span>Die galvanische Zelle</span>
+</nav>
+
+<header class="hero">
+ <span class="eyebrow">Redoxchemie · Interaktives Modell</span>
+ <h1>Die galvanische Zelle</h1>
+ <p class="intro">Wie kann aus chemischen Vorgängen elektrische Energie entstehen? Verfolge Schritt für Schritt, was an den beiden Elektroden passiert, wie eine Zellspannung entsteht und warum Elektronen außen und Ionen innen wandern.</p>
+ <div class="hero-note"><strong>Modell:</strong> zwei getrennte Halbzellen mit unedlem und edlem Metall</div>
+</header>
+
+<main>
+<div class="layout">
+ <section class="panel visual-panel" aria-label="Animiertes Teilchenschema">
+  <div class="panel-head">
+   <h2>Teilchenschema</h2>
+   <span class="step-counter" id="stepCounter">Schritt 1 von 7</span>
+  </div>
+  <div class="diagram-wrap" id="diagramStage" data-step="1">
+   <svg class="diagram" viewBox="0 0 900 540" role="img" aria-labelledby="diagramTitle diagramDesc">
+    <title id="diagramTitle">Galvanische Zelle mit zwei getrennten Halbzellen</title>
+    <desc id="diagramDesc">Links befindet sich das unedle Metall, rechts das edle Metall. Beide stehen in getrennten ionenhaltigen Lösungen, die durch eine Ionenbrücke verbunden sind. Je nach Lernschritt werden Elektronen- und Ionenbewegungen eingeblendet.</desc>
+    <defs>
+     <marker id="arrowElectron" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#d2a51c"/></marker>
+     <marker id="arrowCation" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#239d76"/></marker>
+     <marker id="arrowAnion" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#8961b5"/></marker>
+    </defs>
+
+    <!-- Beschriftungen der beiden Halbzellen -->
+    <text x="225" y="39" text-anchor="middle" font-size="21" font-weight="800" fill="#536f89">UNEDLES METALL</text>
+    <text x="675" y="39" text-anchor="middle" font-size="21" font-weight="800" fill="#b87442">EDLES METALL</text>
+    <text x="225" y="64" text-anchor="middle" font-size="15" fill="#536f89">Metall / Elektrolyt</text>
+    <text x="675" y="64" text-anchor="middle" font-size="15" fill="#b87442">Metall / Elektrolyt</text>
+
+    <!-- Äußerer Stromkreis: erst ab Schritt 4 sichtbar -->
+    <g class="layer show-s4">
+     <path class="wire" d="M225 255 V116 H410 M490 116 H675 V255"/>
+     <path d="M225 255 V116 H410 M490 116 H675 V255" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/>
+     <circle cx="450" cy="116" r="39" fill="#fffdf5" stroke="#64748b" stroke-width="4"/>
+     <path d="M425 116 L439 102 L450 130 L462 102 L475 116" fill="none" stroke="#64748b" stroke-width="3" stroke-linejoin="round"/>
+     <text x="450" y="174" text-anchor="middle" font-size="14" font-weight="700" fill="#536273">Verbraucher</text>
+     <path class="wire-arrow" d="M265 116 H390"/>
+     <text x="325" y="95" text-anchor="middle" font-size="15" font-weight="800" fill="#9b7411">Elektronen e⁻</text>
+     <circle cx="305" cy="116" r="7" class="electron-dot" opacity=".58"/>
+     <circle cx="555" cy="116" r="7" class="electron-dot" opacity=".58"/>
+     <circle cx="675" cy="180" r="7" class="electron-dot" opacity=".58"/>
+    </g>
+    <path id="electronPath" d="M225 255 L225 116 L410 116 L490 116 L675 116 L675 255" fill="none" stroke="transparent" stroke-width="1"/>
+
+    <!-- Ionenbrücke verbindet ausschließlich die beiden Lösungen -->
+    <path class="bridge-outer" d="M370 405 L370 248 Q370 218 400 218 L500 218 Q530 218 530 248 L530 405"/>
+    <path class="bridge-inner" d="M370 405 L370 248 Q370 218 400 218 L500 218 Q530 218 530 248 L530 405"/>
+    <text x="450" y="191" text-anchor="middle" font-size="16" font-weight="800" fill="#367e99">IONENBRÜCKE</text>
+
+    <!-- Bechergläser und Elektrolyte -->
+    <path class="beaker" d="M75 270 L75 450 Q75 468 94 468 H356 Q375 468 375 450 L375 270"/>
+    <path class="beaker" d="M525 270 L525 450 Q525 468 544 468 H806 Q825 468 825 450 L825 270"/>
+    <path class="liquid" d="M80 335 H370 V450 Q370 463 354 463 H96 Q80 463 80 450 Z"/>
+    <path class="liquid" d="M530 335 H820 V450 Q820 463 804 463 H546 Q530 463 530 450 Z"/>
+    <path class="liquid-line" d="M80 335 H370 M530 335 H820"/>
+    <text x="130" y="365" font-size="14" fill="#527e91">ionenhaltige Lösung</text>
+    <text x="580" y="365" font-size="14" fill="#527e91">ionenhaltige Lösung</text>
+
+    <!-- Elektroden -->
+    <rect class="electrode electrode-left" x="205" y="245" width="40" height="200" rx="4"/>
+    <rect class="electrode electrode-right" x="655" y="245" width="40" height="200" rx="4"/>
+    <text x="225" y="500" text-anchor="middle" font-size="17" font-weight="800" fill="#536f89">Unedles Metall</text>
+    <text x="675" y="500" text-anchor="middle" font-size="17" font-weight="800" fill="#b87442">Edles Metall</text>
+    <g class="layer show-s3">
+     <text x="225" y="525" text-anchor="middle" font-size="14" font-weight="750" fill="#536f89">Anode (−)</text>
+     <text x="675" y="525" text-anchor="middle" font-size="14" font-weight="750" fill="#b87442">Kathode (+)</text>
+    </g>
+
+    <!-- Ionen im Elektrolyten: allgemeine Darstellung -->
+    <g opacity=".9">
+     <circle cx="125" cy="410" r="15" class="particle cation-dot"/><text x="125" y="415" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">+</text>
+     <circle cx="315" cy="390" r="15" class="particle anion-dot"/><text x="315" y="395" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">−</text>
+     <circle cx="585" cy="415" r="15" class="particle cation-dot"/><text x="585" y="420" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">+</text>
+     <circle cx="765" cy="390" r="15" class="particle anion-dot"/><text x="765" y="395" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">−</text>
+    </g>
+
+    <!-- Schritt 2: ein Metallatom gibt ein Elektron ab -->
+    <g class="layer show-s2">
+     <circle cx="265" cy="321" r="19" fill="#8fa4b6" stroke="#536f89" stroke-width="2"/>
+     <text x="265" y="327" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">M⁺</text>
+     <path d="M245 321 C252 321 254 321 257 321" stroke="#239d76" stroke-width="3" fill="none" marker-end="url(#arrowCation)"/>
+     <text x="292" y="300" font-size="14" font-weight="750" fill="#239d76">Metall-Kation</text>
+     <circle cx="225" cy="280" r="10" class="electron-dot"/>
+     <text x="245" y="280" font-size="14" font-weight="750" fill="#9b7411">e⁻ bleibt im Metall</text>
+     <text x="115" y="300" font-size="14" font-weight="750" fill="#536f89">Metallatom M</text>
+    </g>
+
+    <!-- Schritt 3: Potenzialunterschied / Zellspannung -->
+    <g class="layer show-s3">
+     <circle cx="225" cy="265" r="12" fill="#f3d9d9" stroke="#b65c5c"/>
+     <text x="225" y="270" text-anchor="middle" font-size="17" font-weight="900" fill="#9d4040">−</text>
+     <circle cx="675" cy="265" r="12" fill="#dcefe7" stroke="#239d76"/>
+     <text x="675" y="270" text-anchor="middle" font-size="17" font-weight="900" fill="#16835f">+</text>
+     <path d="M270 75 V83 H630 V75" stroke="#c49a22" stroke-width="2.5" fill="none" stroke-dasharray="5 4"/>
+     <rect x="375" y="48" width="150" height="35" rx="17" fill="#fff8df" stroke="#e1c66c"/>
+     <text x="450" y="71" text-anchor="middle" font-size="17" font-weight="850" fill="#8b6a12">Zellspannung U</text>
+     <text x="225" y="235" text-anchor="middle" font-size="12" fill="#536f89">unterschiedliches</text>
+     <text x="225" y="249" text-anchor="middle" font-size="12" fill="#536f89">elektrisches Potenzial</text>
+     <text x="675" y="235" text-anchor="middle" font-size="12" fill="#b87442">unterschiedliches</text>
+     <text x="675" y="249" text-anchor="middle" font-size="12" fill="#b87442">elektrisches Potenzial</text>
+    </g>
+
+    <!-- Schritt 4/7: das hervorgehobene Elektron auf dem äußeren Weg -->
+    <g class="electron-moving">
+     <circle id="electronMarker" cx="225" cy="255" r="11" class="electron-dot"/>
+     <text x="225" y="259" text-anchor="middle" font-size="10" font-weight="900" fill="#6e5100">e⁻</text>
+    </g>
+
+    <!-- Schritt 5: geeignete Teilchen nehmen an der Kathode Elektronen auf -->
+    <g class="layer show-s5">
+     <circle cx="620" cy="390" r="22" fill="#239d76" stroke="#fff" stroke-width="2"/>
+     <text x="620" y="386" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">geeignetes</text>
+     <text x="620" y="399" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">Teilchen</text>
+     <path d="M641 390 H660" stroke="#d2a51c" stroke-width="3" marker-end="url(#arrowElectron)"/>
+     <circle cx="670" cy="390" r="8" class="electron-dot"/>
+     <text x="710" y="425" font-size="13" font-weight="750" fill="#239d76">Elektronenaufnahme</text>
+    </g>
+    <g class="electron-end">
+     <circle cx="675" cy="255" r="11" class="electron-dot"/>
+     <text x="675" y="259" text-anchor="middle" font-size="10" font-weight="900" fill="#6e5100">e⁻</text>
+    </g>
+
+    <!-- Schritt 6/7: Ionenwanderung in der Ionenbrücke -->
+    <g class="layer show-s6 static-ion-arrows">
+     <path d="M470 230 H385 L370 250 V370" fill="none" stroke="#8961b5" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arrowAnion)"/>
+     <path d="M430 230 H515 L530 250 V370" fill="none" stroke="#239d76" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arrowCation)"/>
+     <text x="370" y="390" text-anchor="middle" font-size="12" font-weight="800" fill="#8961b5">Anionen</text>
+     <text x="530" y="390" text-anchor="middle" font-size="12" font-weight="800" fill="#239d76">Kationen</text>
+    </g>
+    <g class="ion-moving">
+     <g id="anionParticle" transform="translate(450 230)">
+      <circle r="14" class="particle anion-dot"/><text y="5" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">−</text>
+     </g>
+     <g id="cationParticle" transform="translate(450 230)">
+      <circle r="14" class="particle cation-dot"/><text y="5" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">+</text>
+     </g>
+    </g>
+
+    <!-- Schritt 7: Hinweise auf beide Stromkreise -->
+    <g class="layer show-s6">
+     <rect x="92" y="75" width="220" height="31" rx="15" fill="#fff7d9" stroke="#e4ca70"/>
+     <text x="202" y="95" text-anchor="middle" font-size="13" font-weight="800" fill="#8b6a12">Äußerer Stromkreis: e⁻</text>
+     <rect x="585" y="75" width="220" height="31" rx="15" fill="#eaf4f7" stroke="#a8cfdd"/>
+     <text x="695" y="95" text-anchor="middle" font-size="13" font-weight="800" fill="#367e99">Innerer Stromkreis: Ionen</text>
+    </g>
+   </svg>
+  </div>
+
+  <div class="legend" aria-label="Legende">
+   <span class="legend-item"><i class="legend-dot e"></i> Elektron</span>
+   <span class="legend-item"><i class="legend-dot c"></i> Kationen</span>
+   <span class="legend-item"><i class="legend-dot a"></i> Anionen</span>
+   <span class="legend-item"><i class="legend-dot l"></i> Elektrolyt</span>
+  </div>
+  <div class="controls">
+   <button class="btn" id="prevBtn" type="button" disabled><span class="symbol">←</span>Zurück</button>
+   <button class="btn primary" id="playBtn" type="button"><span class="symbol">▶</span>Abfolge starten</button>
+   <button class="btn" id="nextBtn" type="button">Weiter<span class="symbol">→</span></button>
+   <button class="btn soft" id="restartBtn" type="button">Von vorn</button>
+  </div>
+ </section>
+
+ <section class="panel detail-panel" aria-live="polite" aria-atomic="true">
+  <div class="detail-kicker" id="detailKicker">Schritt 1 · Ausgangsanordnung</div>
+  <h2 id="detailTitle">Zwei getrennte Halbzellen</h2>
+  <p class="detail-lead" id="detailLead">Zunächst sind die beiden Elektroden noch nicht durch einen äußeren Leiter verbunden.</p>
+  <div class="detail-copy" id="detailCopy">
+   <ul>
+    <li>Beide Metalle enthalten bewegliche Elektronen.</li>
+    <li>Das unedlere Metall besitzt eine stärkere Neigung zur Elektronenabgabe.</li>
+    <li>Die Metalle befinden sich in getrennten ionenhaltigen Lösungen.</li>
+    <li>Die Ionenbrücke verbindet beide Lösungen. Durch sie können Ionen wandern, Elektronen jedoch nicht.</li>
+   </ul>
+   <p>Eine solche Kombination aus Metall und Elektrolyt nennt man eine Halbzelle.</p>
+  </div>
+  <div class="equation" id="equation" hidden></div>
+  <div class="note" id="stepNote">Noch ist kein äußerer Stromkreis geschlossen. Die Ionenbrücke ermöglicht den Ladungstransport zwischen den Lösungen.</div>
+ </section>
+</div>
+
+<section class="panel steps-panel" aria-label="Lernschritte auswählen">
+ <div class="steps-head">
+  <h2>Die sieben Schritte</h2>
+  <span class="step-counter" id="progressLabel">1 / 7</span>
+ </div>
+ <div class="steps-grid" id="stepsGrid">
+  <button class="step-button" type="button" data-go="1" aria-current="step"><span class="step-number">1</span><span class="step-name">Ausgangsanordnung</span></button>
+  <button class="step-button" type="button" data-go="2"><span class="step-number">2</span><span class="step-name">Elektronenabgabe</span></button>
+  <button class="step-button" type="button" data-go="3"><span class="step-number">3</span><span class="step-name">Zellspannung</span></button>
+  <button class="step-button" type="button" data-go="4"><span class="step-number">4</span><span class="step-name">Äußerer Stromkreis</span></button>
+  <button class="step-button" type="button" data-go="5"><span class="step-number">5</span><span class="step-name">Elektronenaufnahme</span></button>
+  <button class="step-button" type="button" data-go="6"><span class="step-number">6</span><span class="step-name">Innerer Stromkreis</span></button>
+  <button class="step-button" type="button" data-go="7"><span class="step-number">7</span><span class="step-name">Zusammenspiel</span></button>
+ </div>
+ <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+</section>
+
+<div class="bottom-note"><strong>Wichtig für das Modell:</strong> Im äußeren Stromkreis bewegen sich Elektronen durch den metallischen Leiter. Im Inneren der Zelle bewegen sich Ionen durch Elektrolyt und Ionenbrücke. Die Ionenbrücke ermöglicht den Ladungsausgleich, aber keinen Elektronentransport.</div>
+</main>
+
+<footer>
+ <a class="back" href="../">← Zurück zu Redox und Metallgewinnung</a>
+ <span> · Schematische Darstellung – Teilchen und Abstände sind nicht maßstabsgetreu.</span>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+const steps = [
+{
+ kicker:"Schritt 1 · Ausgangsanordnung",
+ title:"Zwei getrennte Halbzellen",
+ lead:"Zunächst sind die beiden Elektroden noch nicht durch einen äußeren Leiter verbunden.",
+ html:"<ul><li>Beide Metalle enthalten bewegliche Elektronen.</li><li>Das unedlere Metall besitzt eine stärkere Neigung zur Elektronenabgabe.</li><li>Die Metalle befinden sich in getrennten ionenhaltigen Lösungen.</li><li>Die Ionenbrücke verbindet beide Lösungen. Durch sie können Ionen wandern, Elektronen jedoch nicht.</li></ul><p>Eine solche Kombination aus Metall und Elektrolyt nennt man eine <strong>Halbzelle</strong>.</p>",
+ note:"Noch ist kein äußerer Stromkreis geschlossen. Die Ionenbrücke ermöglicht den Ladungstransport zwischen den Lösungen."
+},
+{
+ kicker:"Schritt 2 · Elektronenabgabe",
+ title:"Ein Metallatom gibt ein Elektron ab",
+ lead:"Wir betrachten zunächst ausschließlich die Elektrode aus dem unedleren Metall.",
+ html:"<p>Ein Metallatom gibt ein Elektron ab. Es geht dadurch als positiv geladenes Metall-Kation in die Lösung über. Das abgegebene Elektron bleibt zunächst im Metall zurück.</p><p>Wir verfolgen dieses gelbe Elektron in den folgenden Schritten weiter.</p>",
+ equation:"M  →  M⁺  +  e⁻",
+ note:"Die Darstellung betrachtet exemplarisch ein Metallatom, das ein Elektron abgibt. Die tatsächliche Ladung eines Metall-Kations hängt vom jeweiligen Metall ab."
+},
+{
+ kicker:"Schritt 3 · Entstehung der Zellspannung",
+ title:"Unterschiedliche elektrische Potenziale",
+ lead:"An den Grenzflächen zwischen den beiden Metallen und ihren Lösungen bilden sich unterschiedliche elektrische Potenziale.",
+ html:"<ul><li>Am unedleren Metall können Elektronen abgegeben werden.</li><li>An der anderen Elektrode laufen andere elektrochemische Vorgänge ab.</li><li>An beiden Grenzflächen bilden sich unterschiedliche elektrische Potenziale.</li><li>Der Unterschied zwischen diesen Potenzialen heißt <strong>Zellspannung</strong>.</li></ul><p>Die Zellspannung ist der elektrische Antrieb für die Elektronen im äußeren Stromkreis.</p>",
+ note:"Die Elektronen befinden sich bereits in den metallischen Leitungen. Die Spannung bewirkt, dass sie sich bei geschlossenem Stromkreis gerichtet bewegen."
+},
+{
+ kicker:"Schritt 4 · Äußerer Stromkreis",
+ title:"Der äußere Stromkreis wird geschlossen",
+ lead:"Jetzt verbinden wir beide Elektroden mit einem Draht und einem Verbraucher.",
+ html:"<ol><li>Das markierte Elektron verlässt die unedlere Elektrode.</li><li>Es gelangt in den metallischen Draht.</li><li>Es bewegt sich durch den Verbraucher.</li><li>Es erreicht die Elektrode aus dem edleren Metall.</li></ol><p>Die gelbe Markierung verfolgt ein einzelnes Elektron. Im Draht selbst befinden sich bereits viele weitere bewegliche Elektronen.</p>",
+ note:"Die chemischen Vorgänge in der Zelle ermöglichen den Elektronenfluss. Dabei wird elektrische Energie über den äußeren Stromkreis zum Verbraucher übertragen."
+},
+{
+ kicker:"Schritt 5 · Vorgang an der Kathode",
+ title:"Geeignete Teilchen nehmen Elektronen auf",
+ lead:"Das markierte Elektron hat nun die Elektrode aus dem edleren Metall erreicht.",
+ html:"<p>An der Kathode können geeignete Teilchen aus der Lösung Elektronen aufnehmen. Sie werden dadurch reduziert.</p><p>Das edlere Metall stellt dabei eine leitfähige Oberfläche für die Elektronenübertragung bereit.</p>",
+ note:"Nicht jedes Kation kann Elektronen aufnehmen. Welche Teilchen tatsächlich reagieren, hängt von der jeweiligen Lösung ab."
+},
+{
+ kicker:"Schritt 6 · Innerer Stromkreis",
+ title:"Ionen wandern durch die Ionenbrücke",
+ lead:"Damit der Elektronenfluss dauerhaft aufrechterhalten werden kann, muss auch innerhalb der Zelle ein Ladungsausgleich stattfinden.",
+ html:"<p><strong>Am unedleren Metall (Anode):</strong></p><ul><li>Metallatome gehen als Kationen in Lösung.</li><li>Dadurch gelangen zusätzliche positive Ladungen in diesen Elektrolyten.</li><li>Anionen aus der Ionenbrücke wandern in Richtung des Anodenraums.</li></ul><p><strong>Am edleren Metall (Kathode):</strong></p><ul><li>Geeignete Teilchen aus der Lösung nehmen Elektronen auf.</li><li>Dadurch werden positive Ladungen aus der Lösung entfernt.</li><li>Kationen aus der Ionenbrücke wandern in Richtung des Kathodenraums.</li></ul>",
+ note:"Im inneren Stromkreis bewegen sich Ionen und keine Elektronen. Die Ionenbrücke ermöglicht den Ladungsausgleich zwischen den beiden Halbzellen."
+},
+{
+ kicker:"Schritt 7 · Zusammenspiel",
+ title:"Beide Stromkreise arbeiten zusammen",
+ lead:"Erst das Zusammenspiel des äußeren und des inneren Stromkreises ermöglicht einen anhaltenden Stromfluss.",
+ html:"<ul><li><strong>Äußerer Stromkreis:</strong> Elektronen bewegen sich vom unedleren zum edleren Metall durch Draht und Verbraucher.</li><li><strong>Innerer Stromkreis:</strong> Kationen und Anionen bewegen sich durch Elektrolyt und Ionenbrücke.</li></ul><p>Die chemischen Vorgänge an den Elektroden ermöglichen den Elektronenfluss. Die Ionenbewegung im Inneren sorgt dafür, dass sich keine dauerhaft hinderliche Ladungsansammlung aufbaut.</p><p>So kann chemische Energie in elektrische Energie umgewandelt und über den äußeren Stromkreis genutzt werden.</p>",
+ note:"Merke: Außen bewegen sich Elektronen. Innen bewegen sich Ionen. Die beiden Transportwege gehören zusammen."
+}
+];
+
+const stage=document.getElementById("diagramStage");
+const title=document.getElementById("detailTitle");
+const kicker=document.getElementById("detailKicker");
+const lead=document.getElementById("detailLead");
+const copy=document.getElementById("detailCopy");
+const equation=document.getElementById("equation");
+const note=document.getElementById("stepNote");
+const counter=document.getElementById("stepCounter");
+const progressLabel=document.getElementById("progressLabel");
+const progressFill=document.getElementById("progressFill");
+const prev=document.getElementById("prevBtn");
+const next=document.getElementById("nextBtn");
+const play=document.getElementById("playBtn");
+const restart=document.getElementById("restartBtn");
+const stepButtons=Array.from(document.querySelectorAll("[data-go]"));
+const electronPath=document.getElementById("electronPath");
+const electronMarker=document.getElementById("electronMarker");
+const anionPath=document.createElementNS("http://www.w3.org/2000/svg","path");
+anionPath.setAttribute("d","M450 230 C420 230 395 230 370 230 L370 365");
+const cationPath=document.createElementNS("http://www.w3.org/2000/svg","path");
+cationPath.setAttribute("d","M450 230 C480 230 505 230 530 230 L530 365");
+const anionParticle=document.getElementById("anionParticle");
+const cationParticle=document.getElementById("cationParticle");
+let current=1;
+let timer=null;
+let raf=null;
+let animationStart=0;
+let paused=false;
+const reduceMotion=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function pointOn(path,progress){
+ const length=path.getTotalLength();
+ return path.getPointAtLength(Math.max(0,Math.min(1,progress))*length);
+}
+function setTransform(el,path,progress){
+ const p=pointOn(path,progress);
+ el.setAttribute("transform","translate("+p.x+" "+p.y+")");
+}
+function stopMotion(){
+ if(raf!==null){cancelAnimationFrame(raf);raf=null;}
+}
+function startMotion(){
+ stopMotion();
+ if(reduceMotion){
+  if(current===4 || current===7){const p=pointOn(electronPath,0.55);electronMarker.setAttribute("cx",p.x);electronMarker.setAttribute("cy",p.y);}
+  if(current===6 || current===7){setTransform(anionParticle,anionPath,.65);setTransform(cationParticle,cationPath,.65);}
+  return;
+ }
+ animationStart=performance.now();
+ function frame(now){
+  const elapsed=(now-animationStart)/1000;
+  if(current===4 || current===7){
+   const progress=(elapsed*.19)%1;
+   const p=pointOn(electronPath,progress);
+   electronMarker.setAttribute("cx",p.x);
+   electronMarker.setAttribute("cy",p.y);
+  }
+  if(current===6 || current===7){
+   const progress=(elapsed*.22)%1;
+   setTransform(anionParticle,anionPath,progress);
+   setTransform(cationParticle,cationPath,progress);
+  }
+  raf=requestAnimationFrame(frame);
+ }
+ if(current===4 || current===6 || current===7) raf=requestAnimationFrame(frame);
+}
+function stopAutoplay(){
+ if(timer!==null){clearInterval(timer);timer=null;}
+ paused=false;
+ play.innerHTML='<span class="symbol">▶</span>Abfolge starten';
+}
+function render(n){
+ current=Math.max(1,Math.min(7,n));
+ const s=steps[current-1];
+ stage.dataset.step=String(current);
+ kicker.textContent=s.kicker;
+ title.textContent=s.title;
+ lead.textContent=s.lead;
+ copy.innerHTML=s.html;
+ note.textContent=s.note;
+ if(s.equation){equation.hidden=false;equation.textContent=s.equation;}
+ else{equation.hidden=true;equation.textContent="";}
+ counter.textContent="Schritt "+current+" von 7";
+ progressLabel.textContent=current+" / 7";
+ progressFill.style.width=(current/7*100)+"%";
+ prev.disabled=current===1;
+ next.disabled=current===7;
+ stepButtons.forEach((b)=>{const active=Number(b.dataset.go)===current;if(active)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});
+ document.getElementById("diagramDesc").textContent=s.title+". "+s.lead;
+ startMotion();
+}
+function go(n){render(n);}
+prev.addEventListener("click",()=>{stopAutoplay();go(current-1);});
+next.addEventListener("click",()=>{stopAutoplay();go(current+1);});
+restart.addEventListener("click",()=>{stopAutoplay();go(1);});
+stepButtons.forEach(b=>b.addEventListener("click",()=>{stopAutoplay();go(Number(b.dataset.go));}));
+play.addEventListener("click",()=>{
+ if(timer!==null){stopAutoplay();return;}
+ if(current===7)go(1);
+ paused=false;
+ play.innerHTML='<span class="symbol">Ⅱ</span>Pause';
+ timer=setInterval(()=>{
+  if(current<7){go(current+1);}
+  else{stopAutoplay();}
+ },5200);
+});
+render(1);
+})();
+</script>
+</body>
+</html>

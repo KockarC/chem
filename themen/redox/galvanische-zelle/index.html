@@ -49,11 +49,12 @@ p{margin:0 0 12px}
 .cation-dot{fill:var(--cation)}
 .anion-dot{fill:var(--anion)}
 .layer{opacity:0;pointer-events:none;transition:opacity .35s ease}
-[data-step="2"] .show-s2,[data-step="7"] .show-s2{opacity:1}
+[data-step="2"] .show-s2{opacity:1}
 [data-step="3"] .show-s3,[data-step="4"] .show-s3,[data-step="5"] .show-s3,[data-step="6"] .show-s3,[data-step="7"] .show-s3{opacity:1}
 [data-step="4"] .show-s4,[data-step="5"] .show-s4,[data-step="7"] .show-s4{opacity:1}
 [data-step="5"] .show-s5,[data-step="7"] .show-s5{opacity:1}
 [data-step="6"] .show-s6,[data-step="7"] .show-s6{opacity:1}
+[data-step="7"] .show-s7{opacity:1}
 .electron-moving{opacity:0}
 [data-step="4"] .electron-moving,[data-step="7"] .electron-moving{opacity:1}
 .electron-end{opacity:0}
@@ -236,7 +237,6 @@ footer{margin-top:27px;padding-top:18px;border-top:1px solid var(--line);color:v
     <!-- Schritt 4/7: das hervorgehobene Elektron auf dem äußeren Weg -->
     <g class="electron-moving">
      <circle id="electronMarker" cx="225" cy="255" r="11" class="electron-dot"/>
-     <text x="225" y="259" text-anchor="middle" font-size="10" font-weight="900" fill="#6e5100">e⁻</text>
     </g>
 
     <!-- Schritt 5: geeignete Teilchen nehmen an der Kathode Elektronen auf -->
@@ -244,13 +244,9 @@ footer{margin-top:27px;padding-top:18px;border-top:1px solid var(--line);color:v
      <circle cx="620" cy="390" r="22" fill="#239d76" stroke="#fff" stroke-width="2"/>
      <text x="620" y="386" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">geeignetes</text>
      <text x="620" y="399" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">Teilchen</text>
-     <path d="M641 390 H660" stroke="#d2a51c" stroke-width="3" marker-end="url(#arrowElectron)"/>
-     <circle cx="670" cy="390" r="8" class="electron-dot"/>
+     <path d="M657 390 H642" stroke="#d2a51c" stroke-width="3" marker-end="url(#arrowElectron)"/>
+     <circle cx="650" cy="390" r="8" class="electron-dot"/>
      <text x="710" y="425" font-size="13" font-weight="750" fill="#239d76">Elektronenaufnahme</text>
-    </g>
-    <g class="electron-end">
-     <circle cx="675" cy="255" r="11" class="electron-dot"/>
-     <text x="675" y="259" text-anchor="middle" font-size="10" font-weight="900" fill="#6e5100">e⁻</text>
     </g>
 
     <!-- Schritt 6/7: Ionenwanderung in der Ionenbrücke -->
@@ -270,7 +266,7 @@ footer{margin-top:27px;padding-top:18px;border-top:1px solid var(--line);color:v
     </g>
 
     <!-- Schritt 7: Hinweise auf beide Stromkreise -->
-    <g class="layer show-s6">
+    <g class="layer show-s7">
      <rect x="92" y="75" width="220" height="31" rx="15" fill="#fff7d9" stroke="#e4ca70"/>
      <text x="202" y="95" text-anchor="middle" font-size="13" font-weight="800" fill="#8b6a12">Äußerer Stromkreis: e⁻</text>
      <rect x="585" y="75" width="220" height="31" rx="15" fill="#eaf4f7" stroke="#a8cfdd"/>

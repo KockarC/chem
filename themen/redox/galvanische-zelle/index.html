@@ -50,6 +50,7 @@ p{margin:0 0 12px}
 .anion-dot{fill:var(--anion)}
 .layer{opacity:0;pointer-events:none;transition:opacity .35s ease}
 [data-step="2"] .show-s2{opacity:1}
+[data-step="1"] .show-s1{opacity:1}
 [data-step="3"] .show-s3,[data-step="4"] .show-s3,[data-step="5"] .show-s3,[data-step="6"] .show-s3,[data-step="7"] .show-s3{opacity:1}
 [data-step="4"] .show-s4,[data-step="5"] .show-s4,[data-step="7"] .show-s4{opacity:1}
 [data-step="5"] .show-s5,[data-step="7"] .show-s5{opacity:1}
@@ -206,6 +207,17 @@ footer{margin-top:27px;padding-top:18px;border-top:1px solid var(--line);color:v
      <circle cx="315" cy="390" r="15" class="particle anion-dot"/><text x="315" y="395" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">−</text>
      <circle cx="585" cy="415" r="15" class="particle cation-dot"/><text x="585" y="420" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">+</text>
      <circle cx="765" cy="390" r="15" class="particle anion-dot"/><text x="765" y="395" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">−</text>
+    </g>
+
+    <g class="layer show-s1">
+     <circle cx="420" cy="230" r="13" class="particle cation-dot"/><text x="420" y="235" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">+</text>
+     <circle cx="480" cy="230" r="13" class="particle anion-dot"/><text x="480" y="235" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">−</text>
+    </g>
+
+    <!-- Bewegliche Elektronen im Metall -->
+    <g opacity=".55">
+     <circle cx="215" cy="380" r="5" class="electron-dot"/><circle cx="235" cy="415" r="5" class="electron-dot"/>
+     <circle cx="665" cy="380" r="5" class="electron-dot"/><circle cx="685" cy="415" r="5" class="electron-dot"/>
     </g>
 
     <!-- Schritt 2: ein Metallatom gibt ein Elektron ab -->
@@ -416,7 +428,6 @@ let current=1;
 let timer=null;
 let raf=null;
 let animationStart=0;
-let paused=false;
 const reduceMotion=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function pointOn(path,progress){
@@ -433,21 +444,21 @@ function stopMotion(){
 function startMotion(){
  stopMotion();
  if(reduceMotion){
-  if(current===4 || current===7){const p=pointOn(electronPath,0.55);electronMarker.setAttribute("cx",p.x);electronMarker.setAttribute("cy",p.y);}
-  if(current===6 || current===7){setTransform(anionParticle,anionPath,.65);setTransform(cationParticle,cationPath,.65);}
+  if(current===4 || current===7){const p=pointOn(electronPath,1);electronMarker.setAttribute("cx",p.x);electronMarker.setAttribute("cy",p.y);}
+  if(current===6 || current===7){setTransform(anionParticle,anionPath,1);setTransform(cationParticle,cationPath,1);}
   return;
  }
  animationStart=performance.now();
  function frame(now){
   const elapsed=(now-animationStart)/1000;
   if(current===4 || current===7){
-   const progress=(elapsed*.19)%1;
+   const progress=Math.min(1,elapsed*.25);
    const p=pointOn(electronPath,progress);
    electronMarker.setAttribute("cx",p.x);
    electronMarker.setAttribute("cy",p.y);
   }
   if(current===6 || current===7){
-   const progress=(elapsed*.22)%1;
+   const progress=Math.min(1,elapsed*.3);
    setTransform(anionParticle,anionPath,progress);
    setTransform(cationParticle,cationPath,progress);
   }
@@ -457,7 +468,7 @@ function startMotion(){
 }
 function stopAutoplay(){
  if(timer!==null){clearInterval(timer);timer=null;}
- paused=false;
+ stopMotion();
  play.innerHTML='<span class="symbol">▶</span>Abfolge starten';
 }
 function render(n){
